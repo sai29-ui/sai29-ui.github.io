@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sai Sumanth | Portfolio & Developer Log</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --accent: #1E3A8A;
+      --accent-hover: #172554;
+      --border: #E2E8F0;
+      --badge-bg: #EFF6FF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navigation */
+    header.navbar {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    section {
+      margin-bottom: 3.25rem;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 1.15rem;
+      background-color: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2.25rem 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      background-color: var(--badge-bg);
+      padding: 0.25rem 0.65rem;
+      border-radius: 5px;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-sm {
+      padding: 0.42rem 0.9rem;
+      font-size: 0.86rem;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--badge-bg);
+    }
+
+    /* About & Goal Blocks */
+    .content-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      color: var(--text);
+    }
+
+    .goal-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+
+    /* Project Cards */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.65rem;
+    }
+
+    .project-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .activity-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background-color: var(--badge-bg);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .project-desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.15rem;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-group {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+
+    .skill-group-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      font-size: 0.86rem;
+      background-color: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.28rem 0.65rem;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+
+    /* Contact / Footer */
+    .contact-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      background-color: var(--surface);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      .hero {
+        padding: 1.5rem 1.25rem;
+      }
+
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-brand">Sai Sumanth</a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#goal">Goal</a></li>
+          <li><a href="#contact">Links</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Header -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <span class="hero-tag">Developer Portfolio &amp; Activity Log</span>
+      <h1 id="hero-heading">Sai Sumanth</h1>
+      <p class="hero-subtitle">3rd Semester, B.Tech CSE &middot; REVA University, Bengaluru</p>
+      <div class="hero-actions">
+        <a href="https://github.com/sai29-ui" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub Profile</a>
+        <a href="https://www.linkedin.com/in/a-saisumanth" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn Profile</a>
+      </div>
+    </section>
+
+    <!-- About Me -->
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About Me</h2>
+      <div class="content-box">
+        <p>
+          I am a 2nd-year Computer Science and Engineering undergraduate at REVA University in Bengaluru. My coursework and self-study focus on core software development, data structures, and web technologies. I build practical projects from scratch—from terminal tools in C to web interfaces—and document my progress on GitHub.
+        </p>
+      </div>
+    </section>
+
+    <!-- Projects (Activities 1–4) -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects &amp; Lab Activities</h2>
+      <div class="projects-grid">
+
+        <article class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">Hello World &amp; Git Workflow</h3>
+            <span class="activity-badge">Activities 1–2</span>
+          </div>
+          <p class="project-desc">
+            Set up VS Code, GCC, and Git Bash; initialized GitHub (sai29-ui) and practiced commits and version control in the <code>hello-world</code> repository.
+          </p>
+          <a href="https://github.com/sai29-ui" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+            View on GitHub
+          </a>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">Pair Programming Collaboration</h3>
+            <span class="activity-badge">Activity 3</span>
+          </div>
+          <p class="project-desc">
+            Collaborated with teammate Sandeep (sandeepuni) via VS Code Live Share on shared GitHub repositories (<code>Pb</code> and <code>c-line-editor</code>) to build and document C programs, including a linked-list terminal line editor.
+          </p>
+          <a href="https://github.com/sai29-ui" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+            View on GitHub
+          </a>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">LeetCode Solutions Repository</h3>
+            <span class="activity-badge">Activity 4</span>
+          </div>
+          <p class="project-desc">
+            Structured a GitHub repository (sai29-ui) tracking algorithmic problem-solving across arrays, linked lists, stacks, and queues.
+          </p>
+          <a href="https://github.com/sai29-ui" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+            View on GitHub
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Technical Skills</h2>
+      <div class="skills-grid">
+
+        <div class="skill-group">
+          <h3 class="skill-group-title">Programming Languages</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">C</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">Python(introductory)</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3 class="skill-group-title">Web &amp; Databases</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">SQL / MySQL</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3 class="skill-group-title">Developer Tools</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">GitHub</span>
+            <span class="skill-tag">VS Code</span>
+            <span class="skill-tag">MySQL Workbench</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Learning Goal -->
+    <section id="goal" aria-labelledby="goal-heading">
+      <h2 id="goal-heading">Learning Goal</h2>
+      <div class="goal-box">
+        <p>
+          Master core data structures, database design, and backend engineering to build reliable software systems and prepare for software engineering internships.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Links -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact Links</h2>
+      <div class="contact-card">
+        <p>Connect or review my repositories and coursework progress:</p>
+        <div class="contact-links">
+          <a href="https://github.com/sai29-ui" target="_blank" rel="noopener noreferrer" class="btn btn-primary">github.com/sai29-ui</a>
+          <a href="https://www.linkedin.com/in/a-saisumanth" target="_blank" rel="noopener noreferrer" class="btn btn-outline">linkedin.com/in/a-saisumanth</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Sai Sumanth &middot; B.Tech CSE, REVA University, Bengaluru</p>
+  </footer>
+
+</body>
+</html>
